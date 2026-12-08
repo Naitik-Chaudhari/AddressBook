@@ -69,6 +69,8 @@
   <ItemGroup>
     <Content Include="AdminPanel\Country\CountryAddEdit.aspx" />
     <Content Include="AdminPanel\Country\CountryList.aspx" />
+    <Content Include="AdminPanel\State\StateAddEdit.aspx" />
+    <Content Include="AdminPanel\State\StateList.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -85,6 +87,20 @@
     </Compile>
     <Compile Include="AdminPanel\Country\CountryList.aspx.designer.cs">
       <DependentUpon>CountryList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminPanel\State\StateAddEdit.aspx.cs">
+      <DependentUpon>StateAddEdit.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminPanel\State\StateAddEdit.aspx.designer.cs">
+      <DependentUpon>StateAddEdit.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminPanel\State\StateList.aspx.cs">
+      <DependentUpon>StateList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminPanel\State\StateList.aspx.designer.cs">
+      <DependentUpon>StateList.aspx</DependentUpon>
     </Compile>
     <Compile Include="content\AddressBook.Master.cs">
       <DependentUpon>AddressBook.Master</DependentUpon>
