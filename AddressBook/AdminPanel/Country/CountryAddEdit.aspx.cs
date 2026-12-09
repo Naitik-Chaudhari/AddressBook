@@ -15,7 +15,12 @@ namespace AddressBook.AdminPanel.Country
         #region Page Load Event
         protected void Page_Load(object sender, EventArgs e)
         {
-            if(!IsPostBack)
+            if (Session["UserID"] == null)
+            {
+                Response.Redirect("~/AdminPanel/auth/Login.aspx");
+            }
+
+            if (!IsPostBack)
             {
                 if(Request.QueryString["CountryID"] != null)
                 {
@@ -50,6 +55,7 @@ namespace AddressBook.AdminPanel.Country
                 objCmd.CommandType = CommandType.StoredProcedure;
                 objCmd.CommandText = "PR_Country_SelectByPK";
                 objCmd.Parameters.AddWithValue("@CountryID", CountryID.ToString().Trim());
+                objCmd.Parameters.AddWithValue("@UserID", Session["UserID"].ToString());
 
                 SqlDataReader objSDR = objCmd.ExecuteReader();
                 if (objSDR.HasRows)
@@ -140,6 +146,7 @@ namespace AddressBook.AdminPanel.Country
                 objCmd.CommandType = CommandType.StoredProcedure;
                 objCmd.CommandText = "PR_Country_Insert";
                 objCmd.Parameters.AddWithValue("@CountryName", txtCountryName.Text.Trim());
+                objCmd.Parameters.AddWithValue("@UserID", Session["UserID"].ToString());
 
                 objCmd.ExecuteNonQuery();
 

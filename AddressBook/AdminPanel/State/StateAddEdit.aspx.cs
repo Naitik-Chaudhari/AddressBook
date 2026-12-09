@@ -15,7 +15,12 @@ namespace AddressBook.AdminPanel.State
         #region Page Load Event
         protected void Page_Load(object sender, EventArgs e)
         {
-            if(!IsPostBack)
+            if (Session["UserID"] == null)
+            {
+                Response.Redirect("~/AdminPanel/auth/Login.aspx");
+            }
+
+            if (!IsPostBack)
             {
                 if (Request.QueryString["StateID"] != null)
                 {
@@ -50,6 +55,7 @@ namespace AddressBook.AdminPanel.State
                 objCmd.Connection = objConn;
                 objCmd.CommandType = CommandType.StoredProcedure;
                 objCmd.CommandText = "PR_Country_SelectForDropDownList";
+                objCmd.Parameters.AddWithValue("@UserID", Session["UserID"].ToString());
 
                 SqlDataReader objSDR = objCmd.ExecuteReader();
                 ddlCountry.DataSource = objSDR;
@@ -88,6 +94,7 @@ namespace AddressBook.AdminPanel.State
                 objCmd.CommandType = CommandType.StoredProcedure;
                 objCmd.CommandText = "PR_State_SelectByPK";
                 objCmd.Parameters.AddWithValue("@StateID", StateID.ToString().Trim());
+                objCmd.Parameters.AddWithValue("@UserID", Session["UserID"].ToString());
 
                 SqlDataReader objSDR = objCmd.ExecuteReader();
                 if (objSDR.HasRows)
@@ -118,7 +125,21 @@ namespace AddressBook.AdminPanel.State
         #region Save Button Click Event
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            if(Request.QueryString["StateID"] != null)
+            if (ddlCountry.SelectedIndex == 0)
+            {
+                lblMessage.Text = "Please select a country.";
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return;
+            }
+
+            if (string.IsNullOrEmpty(txtStateName.Text.Trim()))
+            {
+                lblMessage.Text = "Please enter a state name.";
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return;
+            }
+
+            if (Request.QueryString["StateID"] != null)
             {
                 UpdateState(Convert.ToInt32(Request.QueryString["StateID"]));
             }
@@ -180,6 +201,7 @@ namespace AddressBook.AdminPanel.State
                 objCmd.CommandText = "PR_State_Insert";
                 objCmd.Parameters.AddWithValue("@CountryID", ddlCountry.SelectedValue.ToString().Trim());
                 objCmd.Parameters.AddWithValue("@StateName", txtStateName.Text.Trim());
+                objCmd.Parameters.AddWithValue("@UserID", Session["UserID"].ToString());
 
                 objCmd.ExecuteNonQuery();
                 objConn.Close();

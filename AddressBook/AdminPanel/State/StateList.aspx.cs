@@ -15,15 +15,57 @@ namespace AddressBook.AdminPanel.State
         #region Page Load Event
         protected void Page_Load(object sender, EventArgs e)
         {
-            if(!IsPostBack)
+            if (Session["UserID"] == null)
             {
-                FillStateGridView();
+                Response.Redirect("~/AdminPanel/auth/Login.aspx");
+            }
+
+            if (!IsPostBack)
+            {
+                FillddlCountryFilter();
+                FillStateGridView(Convert.ToInt32(ddlCountryFilter.SelectedValue));
             }
         }
         #endregion Page Load Event
 
+        #region Fill Country DropDownList
+        protected void FillddlCountryFilter()
+        {
+            SqlConnection objConn = new SqlConnection();
+            objConn.ConnectionString = "Data Source=GN-NAITIK-CHAUD;Initial Catalog=AddressBook;Integrated Security=True";
+            
+            try
+            {
+                objConn.Open();
+
+                SqlCommand objCmd = new SqlCommand();
+                objCmd.Connection = objConn;
+                objCmd.CommandType = CommandType.StoredProcedure;
+                objCmd.CommandText = "PR_Country_SelectForDropDownList";
+                objCmd.Parameters.AddWithValue("@UserID", Session["UserID"].ToString());
+
+                SqlDataReader objSDR = objCmd.ExecuteReader();
+                ddlCountryFilter.DataSource = objSDR;
+                ddlCountryFilter.DataValueField = "CountryID";
+                ddlCountryFilter.DataTextField = "CountryName";
+                ddlCountryFilter.DataBind();
+                ddlCountryFilter.Items.Insert(0, new ListItem("--Select Country--", "-1"));
+                objConn.Close();
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = ex.Message;
+            }
+            finally
+            {
+                if (objConn.State == ConnectionState.Open)
+                    objConn.Close();
+            }
+        }
+        #endregion Fill Country DropDownList
+
         #region Fill State GridView
-        protected void FillStateGridView()
+        protected void FillStateGridView(SqlInt32 CountryID)
         {
             SqlConnection objConn = new SqlConnection();
             objConn.ConnectionString = "Data Source=GN-NAITIK-CHAUD;Initial Catalog=AddressBook;Integrated Security=True";
@@ -34,7 +76,13 @@ namespace AddressBook.AdminPanel.State
                 SqlCommand objCmd = new SqlCommand();
                 objCmd.Connection = objConn;
                 objCmd.CommandType = CommandType.StoredProcedure;
-                objCmd.CommandText = "PR_State_SelectAll";
+                objCmd.CommandText = "PR_State_SelectByCountryID";
+                if(CountryID == -1)
+                {
+                    CountryID = 0;
+                }
+                objCmd.Parameters.AddWithValue("@CountryID", CountryID.ToString());
+                objCmd.Parameters.AddWithValue("@UserID", Session["UserID"].ToString());
 
                 SqlDataReader objSDR = objCmd.ExecuteReader();
                 gvStateList.DataSource = objSDR;
@@ -91,7 +139,7 @@ namespace AddressBook.AdminPanel.State
                 objCmd.Parameters.AddWithValue("@StateID", StateID.ToString().Trim());
 
                 objCmd.ExecuteNonQuery();
-                FillStateGridView();
+                FillStateGridView(Convert.ToInt32(ddlCountryFilter.SelectedValue));
             }
             catch (Exception ex)
             {
@@ -111,5 +159,20 @@ namespace AddressBook.AdminPanel.State
             Response.Redirect("~/AdminPanel/State/StateAddEdit.aspx");
         }
         #endregion Add State Button Click Event
+
+        #region Country Filter DropDownList SelectedIndexChanged Event
+        protected void ddlCountryFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (ddlCountryFilter.SelectedIndex > 0)
+            {
+                FillStateGridView(Convert.ToInt32(ddlCountryFilter.SelectedValue));
+            }
+            else
+            {
+                gvStateList.DataSource = null;
+                gvStateList.DataBind();
+            }
+        }
+        #endregion Country Filter DropDownList SelectedIndexChanged Event
     }
 }

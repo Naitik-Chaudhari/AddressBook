@@ -10,10 +10,8 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <div>
-            <asp:ContentPlaceHolder ID="cphMainContent" runat="server">Hello
-            </asp:ContentPlaceHolder>
-        </div>
+                <asp:ContentPlaceHolder ID="cphMainContent" runat="server">Hello
+                </asp:ContentPlaceHolder>
     </form>
 </body>
 </html>
