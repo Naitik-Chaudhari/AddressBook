@@ -89,6 +89,23 @@ namespace AddressBook.AdminPanel.State
                 gvStateList.DataBind();
 
                 objConn.Close();
+
+                foreach (GridViewRow row in gvStateList.Rows)
+                {
+                    Label lblNoCity = (Label)row.FindControl("lblNoCity");
+                    Button btnDelete = (Button)row.FindControl("btnDelete");
+                    if (lblNoCity != null && btnDelete != null)
+                    {
+                        if (lblNoCity.Text == "0")
+                        {
+                            btnDelete.Enabled = true;
+                        }
+                        else
+                        {
+                            btnDelete.Enabled = false;
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -163,15 +180,7 @@ namespace AddressBook.AdminPanel.State
         #region Country Filter DropDownList SelectedIndexChanged Event
         protected void ddlCountryFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ddlCountryFilter.SelectedIndex > 0)
-            {
                 FillStateGridView(Convert.ToInt32(ddlCountryFilter.SelectedValue));
-            }
-            else
-            {
-                gvStateList.DataSource = null;
-                gvStateList.DataBind();
-            }
         }
         #endregion Country Filter DropDownList SelectedIndexChanged Event
     }

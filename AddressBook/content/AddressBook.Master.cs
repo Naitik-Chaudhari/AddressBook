@@ -11,7 +11,30 @@ namespace AddressBook.content
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if(Session["UserID"] == null)
+            {
+                btnLogout.Visible = false;
+            }
+            if(Session["DisplayName"] != null)
+            {
+                lblUserName.Text = "Welcome, " + Session["DisplayName"].ToString();
+            }
 
+        }
+
+        protected void btnLogout_Click(object sender, EventArgs e)
+        {
+            if(Session["UserID"] != null)
+            {
+                Session.Clear();
+                Session.Abandon();
+                Response.Redirect("~/AdminPanel/auth/Login.aspx");
+            }
+        }
+
+        protected void btnHome_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/AdminPanel/Index.aspx");
         }
     }
 }

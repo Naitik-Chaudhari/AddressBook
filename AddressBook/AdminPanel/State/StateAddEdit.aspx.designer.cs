@@ -24,6 +24,15 @@ namespace AddressBook.AdminPanel.State
         protected global::System.Web.UI.WebControls.Label lblPageHeader;
 
         /// <summary>
+        /// lblCountry control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblCountry;
+
+        /// <summary>
         /// ddlCountry control.
         /// </summary>
         /// <remarks>
@@ -40,6 +49,15 @@ namespace AddressBook.AdminPanel.State
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CustomValidator cvCountry;
+
+        /// <summary>
+        /// lblStateID control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblStateID;
 
         /// <summary>
         /// txtStateID control.
@@ -60,6 +78,15 @@ namespace AddressBook.AdminPanel.State
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvStateID;
 
         /// <summary>
+        /// lblStateName control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblStateName;
+
+        /// <summary>
         /// txtStateName control.
         /// </summary>
         /// <remarks>
@@ -78,6 +105,15 @@ namespace AddressBook.AdminPanel.State
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvStateName;
 
         /// <summary>
+        /// lblMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMessage;
+
+        /// <summary>
         /// btnSave control.
         /// </summary>
         /// <remarks>
@@ -94,14 +130,5 @@ namespace AddressBook.AdminPanel.State
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnCancel;
-
-        /// <summary>
-        /// lblMessage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMessage;
     }
 }

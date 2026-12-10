@@ -50,6 +50,23 @@ namespace AddressBook.AdminPanel.Country
                     gvCountryList.DataBind();
 
                     objConn.Close();
+
+                    foreach(GridViewRow row in gvCountryList.Rows)
+                    {
+                        Label lblNoState = (Label)row.FindControl("lblNoState");
+                        Button btnDelete = (Button)row.FindControl("btnDelete");
+                        if (lblNoState != null && btnDelete != null)
+                        {
+                            if (lblNoState.Text == "0")
+                            {
+                                btnDelete.Enabled = true;
+                            }
+                            else
+                            {
+                                btnDelete.Enabled = false;
+                            }
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -120,5 +137,6 @@ namespace AddressBook.AdminPanel.Country
                 Response.Redirect("~/AdminPanel/Country/CountryAddEdit.aspx");
             }
             #endregion Add Country Button Click Event
+
     }
 }

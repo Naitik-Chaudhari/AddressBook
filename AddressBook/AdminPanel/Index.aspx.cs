@@ -11,7 +11,7 @@ namespace AddressBook.AdminPanel
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            lblMessage.Text = "Welcome, " + Session["DisplayName"].ToString();
+            lblMessage.Text = "Welcome";
         }
     }
 }
